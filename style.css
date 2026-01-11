@@ -1,0 +1,387 @@
+/* =========================
+   GLOBAL
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: #FFF6EE;
+  color: #1f1f1f;
+  padding-top: 110px;
+}
+
+a{
+  text-decoration: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar{
+  background: #FFF6EE;
+  padding: 18px 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.navbar-brand{
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.nav-link{
+  font-weight: 500;
+  color: #1f1f1f;
+  margin: 0 10px;
+}
+
+.nav-link:hover{
+  color: #e63946;
+}
+
+.nav-icon{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-left: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-icon:hover{
+  background: #e63946;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.title{ 
+	text-align:center;
+	margin-bottom:22px 
+	}
+    .tags{ 
+	display:flex;
+	gap:10px; 
+	justify-content:center;
+	flex-wrap:wrap; 
+	margin-bottom:28px;
+	}
+    .tag-btn{
+	border-radius:40px;
+	padding:6px 16px;
+	font-weight:600; 
+	}
+
+    .stage{
+	position:relative;
+	height:380px;
+	display:flex; 
+	align-items:center;
+	justify-content:center; 
+	overflow:visible ;
+	}
+    .card-stack{ 
+	position:relative;
+	width:760px;
+	height:320px;
+	pointer-events:none;
+	}
+    .stack-item{
+	position:absolute;
+	top:0;
+	left:50%;
+	transform-origin:center center;
+	transition:all .45s cubic-bezier(.2,.9,.2,1); 
+	border-radius:16px; box-shadow:0 12px 30px rgba(24,33,68,0.12);
+	overflow:hidden;
+	pointer-events:auto ;
+	}
+    .stack-item img{
+	width:100%; 
+	height:100%; 
+	object-fit:cover; 
+	display:block; 
+	}
+
+    .pos-center{
+	width:420px;
+	height:280px; 
+	transform:translateX(-50%) scale(1); 
+	z-index:30;
+	}
+    .pos-left{ 
+	width:340px; 
+	height:240px;
+	transform:translateX(-85%) translateY(12px) scale(.9) rotateY(10deg);
+	z-index:20;
+	opacity:.95;
+	}
+    .pos-right{ 
+	width:340px;
+	height:240px; 
+	transform:translateX(-15%) translateY(12px) scale(.9) rotateY(-10deg);
+	z-index:20; 
+	opacity:.95;
+	}
+    .pos-left2{
+	width:260px; 
+	height:190px;
+	transform:translateX(-125%) translateY(26px) scale(.75) rotateY(12deg); 
+	z-index:10; 
+	opacity:.8;
+	}
+    .pos-right2{
+	width:260px;
+	height:190px; 
+	transform:translateX(35%) translateY(26px) scale(.75) rotateY(-12deg);
+	z-index:10;
+	opacity:.8;
+	}
+
+    .indicator{
+	display:flex;
+	gap:12px; 
+	justify-content:center; 
+	margin-top:22px ;
+	}
+    .indicator button{ 
+	width:44px; 
+	height:44px; 
+	border-radius:50%;
+	border:1px solid #e9eef8; 
+	background:#fff; 
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	}
+
+    .review-card { 
+	min-height:260px; 
+	border-radius:8px;
+	box-shadow:0 8px 20px rgba(17,17,17,0.06);
+	padding:1.25rem;
+	background:#fff;
+	}
+    .carousel-control-prev, .carousel-control-next { 
+	width:40px;
+	height:40px; 
+	background:rgba(0,0,0,.05);
+	border-radius:999px; 
+	top:50%;
+	transform:translateY(-50%); 
+	}
+
+/* =========================
+   BOOK CARD (USED EVERYWHERE)
+========================= */
+.book-card{
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.book-card:hover{
+  transform: translateY(-6px);
+}
+
+.book-card img{
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #f8f9fa;
+}
+
+
+/* =========================
+   NEW RELEASED / POPULAR SECTION
+========================= */
+
+.popular-section{
+  background: #fff5eb;
+  padding: 50px 0;
+}
+
+/* =========================
+   QUOTE SECTION
+========================= */
+.quote-section{
+  background:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66')
+    center / cover no-repeat;
+  padding: 90px 0;
+  color: #fff;
+}
+
+.quote-section .overlay{
+  background: rgba(0,0,0,0.55);
+  padding: 60px;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.popular-section {
+  background: #fff5eb;
+}
+
+.book-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  font-size: 15px;
+}
+
+.book-card img{
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #f8f9fa;
+}
+
+
+.book-card:hover {
+  transform: translateY(-8px);
+}
+
+.section-title {
+  font-weight: 700;
+}
+
+.view-all {
+  text-decoration: none;
+  font-size: 14px;
+  color: #555;
+}
+
+
+.rating{
+  color: #f4b400;
+  font-size: 14px;
+}
+
+.rating i{
+  margin-right: 2px;
+}
+
+.book-card button{
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+
+/* =========================
+   FLASH SALE / TIMER
+========================= */
+.timer span{
+  background: #1f1f1f;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-right: 8px;
+  font-weight: 600;
+  font-size: 18px;
+  min-width: 45px;
+  display: inline-block;
+  text-align: center;
+}
+
+
+/* =========================
+   AUTHORS
+========================= */
+.author img{
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+/* =========================
+   CONTACT US
+========================= */
+
+.contact-section{
+  background: #FFF6EE;
+}
+
+.contact-section h2{
+  font-weight: 700;
+}
+
+.contact-section p{
+  font-size: 15px;
+  color: #444;
+}
+
+.contact-section i{
+  margin-right: 8px;
+  color: #e63946;
+}
+
+.contact-card{
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.contact-card input,
+.contact-card textarea{
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus{
+  border-color: #e63946;
+  box-shadow: none;
+}
+
+.contact-card button{
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn{
+  background: #25D366;
+  color: #fff;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.whatsapp-btn:hover{
+  background: #1ebe5d;
+  color: #fff;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  background: #1f1f1f;
+  color: #bbb;
+}
+
+footer a{
+  color: #bbb;
+  font-size: 14px;
+}
+
+footer a:hover{
+  color: #fff;
+}
+

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHouse</title> 
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons (you used bi classes once) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Font Awesome (for other icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body{
+  font-family: 'Poppins', sans-serif;
+  background: #f9e8da;
+  color: #1f1f1f;
+  padding-top: 110px;
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">📚BookHouse</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+		<li class="nav-item dropdown">
+<a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Categories</a>          
+      
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="#new-released">New Released</a></li>
+<li><a class="dropdown-item" href="#popular">Popular Books</a></li>
+<li><a class="dropdown-item" href="#Bestselling">Bestselling Books</a></li>
+<li><a class="dropdown-item" href="#Flash-sale">Flash Sale</a></li>
+</ul>
+</li>
+       
+        <li class="nav-item"><a class="nav-link" href="#Authors">Authors</a></li>
+      </ul>
+      <div class="d-flex align-items-center">
+
+<!-- Existing Icons -->
+  <div class="nav-icon" title="Search">
+  <i class="bi bi-search"></i>
+</div>
+
+  <!-- Sign In -->
+ <div class="nav-icon" title="Sign In" data-bs-toggle="modal" data-bs-target="#signinModal">
+  <i class="bi bi-box-arrow-in-right"></i>
+</div>
+
+
+  <!-- Sign Up -->
+  <div class="nav-icon" title="Sign Up" data-bs-toggle="modal" data-bs-target="#signupModal">
+  <i class="bi bi-person-plus"></i>
+</div>
+
+<!-- Contact -->
+<div class="nav-icon" title="Contact Us">
+  <a href="#contact" class="text-dark">
+    <i class="bi bi-headset"></i>
+  </a>
+</div>
+
+  
+<div class="nav-icon" title="Wishlist">
+  <i class="bi bi-heart"></i>
+</div>
+
+<div class="nav-icon" title="Cart">
+  <i class="bi bi-cart"></i>
+</div>
+
+</div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- THIS MONTH : FULL WIDTH BANNER CAROUSEL -->
+
+  <div class="wrap">
+    <div class="title">
+      <h1 class="mb-1">This Month</h1>
+      <div class="subtitle">“New pages to explore”.</div>
+    </div>
+
+    <div class="tags mb-3">
+      <button class="btn btn-outline-primary tag-btn active">All</button>
+      <button class="btn btn-outline-secondary tag-btn">English Literature</button>
+      <button class="btn btn-outline-secondary tag-btn">বাংলা সাহিত্য</button>
+      <button class="btn btn-outline-secondary tag-btn">Islamic Books</button>
+      <button class="btn btn-outline-secondary tag-btn">উপন্যাস</button>
+      <button class="btn btn-outline-secondary tag-btn">গল্প ও প্রবন্ধ</button>
+      <button class="btn btn-outline-secondary tag-btn">View more</button>
+    </div>
+
+    <div class="stage">
+      <div class="card-stack mx-auto" id="cardStack">
+        <div class="stack-item pos-left2" data-index="0"><img src="img/5ff7a5fa4f31f18b6116bf9c563e56e7.jpg" alt="img0"></div>
+		
+        <div class="stack-item pos-left" data-index="1"><img src="img/284a15ad6a71cc29de91cc4d3bb8e278.jpg" alt="img1"></div>
+		
+        <div class="stack-item pos-center active" data-index="2"><img src="img/d304a9159525ea856dc290fbd6b645dd.jpg" alt="img2"></div>
+		
+        <div class="stack-item pos-right" data-index="3"><img src="img/9c4738cdc8a0f02d3828e93e9445fd04.jpg" alt="img3"></div>
+		
+        <div class="stack-item pos-right2" data-index="4"><img src="img/974762e323992f99756af5175c153275.jpg" alt="img4"></div>
+      </div>
+    </div>
+
+    <div class="indicator wrap my-1">
+      <button id="prevBtn" class="btn btn-sm" type="button" aria-label="Previous"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L6.707 7l4.647 4.646a.5.5 0 0 1-.708.708l-5-5a.5.5 0 0 1 0-.708l5-5a.5.5 0 0 1 .708 0z"/></svg></button>
+      <button id="nextBtn" class="btn btn-sm" type="button" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 0 0 .708L9.293 7 4.646 11.646a.5.5 0 0 0 .708.708l5-5a.5.5 0 0 0 0-.708l-5-5a.5.5 0 0 0-.708 0z"/></svg></button>
+    </div>
+  </div>
+
+
+
+<!-- NEW RELEASED -->
+<section id="new-released" class="py-3">
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="section-title">New Released Books</h4>
+      <a href="#" class="view-all">View All</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/64be75188af08d3b2ef181089634bdad.jpg"  class="img-fluid mb-2">
+          <h6>পথের পাঁচালি</h6>
+          <p class="text-muted fw-semibold mb-2">৳650</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/a598b648ef8ae483062fdfbe1cecc59b.jpg" class="img-fluid mb-2">
+          <h6>The Other Einstein</h6>
+          <p class="text-muted fw-semibold mb-2">৳1,150</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/0a89474ee0ff00ccbbb47196c74a4e20.jpg" class="img-fluid mb-2">
+          <h6>Muhammad</h6>
+          <p class="text-muted fw-semibold mb-2">৳1,100</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/18db0e0e4514ab97ebec297c9254a4ab.jpg" class="img-fluid mb-2">
+          <h6>আম আঁটির ভেঁপু</h6>
+          <p class="text-muted fw-semibold mb-2">৳520</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="overlay text-center">
+    <h4>"The more that you read, the more things you will know."</h4>
+    <p>- Dr. Seuss</p>
+  </div>
+</section>
+
+
+<!-- POPULAR BOOKS -->
+<section id="popular" class="py-3 popular-section">
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="section-title">Popular Books</h4>
+      <a href="#" class="view-all">View All</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/81ab8b778277aba534d755fcc3d0b266.jpg" class="img-fluid">
+          <h6>Atomic Habit</h6>
+          <p class="text-muted fw-semibold mb-2">৳1,250</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/download (10).jpg"class="img-fluid mb-3">
+          <h6>শেষের কবিতা</h6>
+          <p class="text-muted fw-semibold mb-2">৳480</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/download (1).jpg" class="img-fluid mb-3">
+          <h6>The Psychology of Money</h6>
+          <p class="text-muted fw-semibold mb-2">৳1,050</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/download (11).jpg" width="200" height="260" class="img-fluid mb-3">
+          <h6>অপেক্ষা</h6>
+          <p class="text-muted fw-semibold mb-2">৳500</p>
+
+        <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>  
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLING -->
+<section id="Bestselling" class="py-3">
+  <div class="container py-5">
+    <div class="d-flex justify-content-between mb-4">
+      <h4 class="section-title">Bestselling Books</h4>
+      <a class="view-all">View All</a>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/game of thrones.jpg" class="img-fluid mb-2">
+          <h6>Game of Thrones</h6>
+
+          <!-- Rating -->
+          <div class="rating mb-2">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star"></i>
+          </div>
+
+          <!-- Price -->
+            <p class="text-muted fw-semibold mb-2">৳1,450</p>
+
+          <!-- Add to Cart -->
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/41otGy7tltL._AC_UF1000,1000_QL80_.jpg" class="img-fluid mb-2">
+          <h6>হিমু</h6>
+
+          <div class="rating mb-2">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star"></i>
+            <i class="bi bi-star"></i>
+          </div>
+
+           <!-- Price -->
+            <p class="text-muted fw-semibold mb-2">৳420</p>
+
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/43070c514afe3ed4b018ec26218090e3.jpg" class="img-fluid mb-2">
+          <h6>Harry potter</h6>
+
+          <div class="rating mb-2">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+
+           <!-- Price -->
+             <p class="text-muted fw-semibold mb-2">৳1,650</p>
+
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-6 col-md-3">
+        <div class="book-card text-center">
+          <img src="img/91-ZAMiL9mL._AC_UF894,1000_QL80_.jpg" class="img-fluid mb-2">
+          <h6>অসমাপ্ত আত্মজীবনী</h6>
+
+          <div class="rating mb-2">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star"></i>
+          </div>
+
+           <!-- Price -->
+            <p class="text-muted fw-semibold mb-2">৳380</p>
+
+
+          <button class="btn btn-dark btn-sm w-100">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FLASH SALE -->
+<section id="Flash-sale" class="py-3">
+  <div class="container py-5">
+    <h4 class="section-title mb-3">Flash Sale</h4>
+    <div class="row align-items-center">
+      <div class="col-md-4 timer mb-3">
+        <span>05</span><span>25</span><span>59</span>
+      </div>
+      <div class="col-md-8">
+        <div class="book-card d-flex align-items-center">
+          <img src="img/728822846d90bb4e1419ba61ddd9465c.jpg" class="flash-img me-3">
+          <div><h6>অপরাজিতা</h6><p class="text-muted">৳499</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section id="Authors" class="py-5">
+  <div class="container py-5">
+    <div class="d-flex justify-content-between mb-4">
+      <h4 class="section-title">Favorite Authors</h4>
+      <a class="view-all">View All</a>
+    </div>
+    <div class="d-flex gap-4 flex-wrap">
+      <div class="author text-center"><img src="img/download (4).jpg"><p class="mt-2">Einstein</p></div>
+      <div class="author text-center"><img src="img/download (5).jpg"><p class="mt-2">Newton</p></div>
+      <div class="author text-center"><img src="img/download (6).jpg"><p class="mt-2">Shakespeare</p></div>
+	  <div class="author text-center"><img src="img/114c9da7b99ad447187c64c5f3216141.jpg"><p class="mt-2">Kazi Nazrul Islam</p></div>
+      <div class="author text-center"><img src="img/download (7).jpg"><p class="mt-2">Ada lovelacee</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sign In -->
+<div class="modal fade" id="signinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-body p-4">
+        <h5 class="text-center mb-3">Sign In</h5>
+
+        <input type="email" class="form-control mb-3" placeholder="Email">
+        <input type="password" class="form-control mb-3" placeholder="Password">
+
+        <button class="btn btn-dark w-100 mb-2">Sign In</button>
+
+        <p class="text-center small">
+          Don’t have an account?
+          <a href="#Sign In" data-bs-toggle="modal" data-bs-target="#signupModal"
+             data-bs-dismiss="modal">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sign Up -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-body p-4">
+        <h5 class="text-center mb-3">Create Account</h5>
+
+        <input type="text" class="form-control mb-3" placeholder="Full Name">
+        <input type="email" class="form-control mb-3" placeholder="Email">
+        <input type="password" class="form-control mb-3" placeholder="Password">
+
+        <button class="btn btn-dark w-100 mb-2">Sign Up</button>
+
+        <p class="text-center small">
+          Already have an account?
+          <a href="#Sign Up" data-bs-toggle="modal" data-bs-target="#signinModal"
+             data-bs-dismiss="modal">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+ <section id="contact" class="contact-section py-5">
+  <div class="container py-5">
+    <div class="row g-5 align-items-center">
+
+      <!-- Left Info -->
+      <div class="col-md-5">
+        <h2 class="mb-3">Contact Us</h2>
+        <p class="mb-4">
+          Need help or have questions about books?  
+          We’re always happy to hear from you.
+        </p>
+
+        <p><i class="bi bi-geo-alt"></i> Dhaka, Bangladesh</p>
+        <p><i class="bi bi-envelope"></i> support@bookhouse.com</p>
+        <p><i class="bi bi-telephone"></i> +880 1585 210052</p>
+
+        <a href="https://wa.me/8801585210052" target="_blank" class="whatsapp-btn mt-3">
+          <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+
+      <!-- Right Form -->
+      <div class="col-md-7">
+        <div class="contact-card p-4">
+          <h5 class="mb-3">Send a Message</h5>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+            <div class="col-12">
+              <textarea rows="4" class="form-control" placeholder="Your Message"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-dark w-100">
+                <i class="bi bi-send"></i> Send Message
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ 
+<!-- FOOTER -->
+<footer class="text-dark text-center text-lg-start mt-4" style="background-color:#D8C9A7;">
+    <div class="container p-4">
+        <div class="row mt-4">
+            <div class="col-lg-3 col-md-12 mb-4 mb-md-0">
+                <h5 class="text-uppercase mb-4">📚BookHouse</h5>
+                <p>A library is a gateway to knowledge and endless imagination</p>
+                <div class="mt-4">
+                    <a href="https://www.facebook.com/" class="btn btn-warning btn-lg" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" class="btn btn-warning btn-lg" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="btn btn-warning btn-lg" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-warning btn-lg" target="_blank"><i class="fab fa-google-plus-g"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="text-uppercase mb-4 pb-1">Search something</h5>
+                <div class="form-outline form-white mb-4">
+                    <input type="text" class="form-control form-control-lg">
+                    <label class="form-label">Search</label>
+                </div>
+                <ul class="fa-ul" style="list-style:none;">
+                    <li class="mb-3"><i class="fas fa-home"></i> Dhaka, Bangladesh</li>
+                    <li class="mb-3"><i class="fas fa-envelope"></i> support@booknest.com</li>
+                    <li class="mb-3"><i class="fas fa-phone"></i> +880 1585 210052</li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="text-uppercase mb-4">Opening hours</h5>
+                <table class="table text-center text-white">
+                    <tbody>
+                        <tr><td>Mon - Thu:</td><td>8am - 9pm</td></tr>
+                        <tr><td>Fri - Sat:</td><td>8am - 1pm</td></tr>
+                        <tr><td>Sunday:</td><td>9am - 10pm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="text-center p-3" style="background-color: rgba(0,0,0,0.2);">
+        © 2025 MyWebsite
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Page-specific JS -->
+  <script>
+    
+
+    // Card stack controller (from your original, cleaned up)
+    (function(){
+      const positions = ['pos-left2','pos-left','pos-center','pos-right','pos-right2'];
+      const items = Array.from(document.querySelectorAll('#cardStack .stack-item'));
+      if (!items.length) return;
+      let centerIndex = 2;
+
+      function applyPositions(){
+        for(let i=0;i<items.length;i++){
+          // compute relative slot assuming items in array order correspond to initial positions
+          const posIndex = (i - centerIndex + items.length) % items.length;
+          const cls = positions[posIndex] || 'pos-right2';
+          items[i].classList.remove('pos-left2','pos-left','pos-center','pos-right','pos-right2','active');
+          items[i].classList.add(cls);
+          if(cls === 'pos-center') items[i].classList.add('active');
+        }
+      }
+
+      function next(){ centerIndex = (centerIndex + 1) % items.length; applyPositions(); }
+      function prev(){ centerIndex = (centerIndex - 1 + items.length) % items.length; applyPositions(); }
+
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      if(nextBtn) nextBtn.addEventListener('click', next);
+      if(prevBtn) prevBtn.addEventListener('click', prev);
+
+      let autoplay = setInterval(next, 4500);
+      const stack = document.getElementById('cardStack');
+      if(stack){
+        stack.addEventListener('mouseenter', ()=> clearInterval(autoplay));
+        stack.addEventListener('mouseleave', ()=> autoplay = setInterval(next, 4500));
+      }
+
+      applyPositions();
+    })();
+  </script>
+
+</body>
+</html>
